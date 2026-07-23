@@ -1,0 +1,14 @@
+{
+    "flutter": {
+        "platforms": {
+            "dart": {
+                "lib/firebase_options.dart": {
+                    "projectId": "carify-1a63a",
+                    "configurations": {
+                        "web": "1:230789788212:web:60be368665027a1a721061"
+                    }
+                }
+            }
+        }
+    }
+}

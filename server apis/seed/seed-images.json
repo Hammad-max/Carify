@@ -1,0 +1,14 @@
+{
+  "car_corolla": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Toyota_Corolla_E180_Hybrid_sedan_01_China_2019-03-14.jpg/1280px-Toyota_Corolla_E180_Hybrid_sedan_01_China_2019-03-14.jpg",
+  "car_civic": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/2019_Honda_Civic_LX_Sedan.jpg/1280px-2019_Honda_Civic_LX_Sedan.jpg",
+  "car_cultus": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Suzuki_Celerio_141255.jpg/1280px-Suzuki_Celerio_141255.jpg",
+  "car_fortuner": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/2018_Toyota_Fortuner%2C_April_2022.jpg/1280px-2018_Toyota_Fortuner%2C_April_2022.jpg",
+  "car_mehran": "https://upload.wikimedia.org/wikipedia/commons/7/70/Mehran_Model_2001_Right_Side_View_At_Lowari_Pass%2CChitral%2CKPK.jpg",
+  "car_city": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Honda_City_1.5_VX_2017.jpg/1280px-Honda_City_1.5_VX_2017.jpg",
+  "part_battery": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Starterbatterie.jpg/1280px-Starterbatterie.jpg",
+  "part_tyre": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Michelin_Lithion_2.jpg/1280px-Michelin_Lithion_2.jpg",
+  "part_brakepads": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Automobile_brake_pad.jpg/1280px-Automobile_brake_pad.jpg",
+  "part_sparkplug": "https://upload.wikimedia.org/wikipedia/commons/7/75/NGK-plugs.jpg",
+  "part_engineoil": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Mobil_1_motor_oil.jpg",
+  "part_airfilter": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Renault_M%C3%A9gane_3%2C_hlavn%C3%AD_filtr_%28001%29.jpg/1280px-Renault_M%C3%A9gane_3%2C_hlavn%C3%AD_filtr_%28001%29.jpg"
+}

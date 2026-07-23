@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Carify — buy, sell and chat about cars and parts.">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Carify">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="preload" href="icons/Icon-192.png" as="image">
+  <title>Carify</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Branded loading screen so visitors never see a white flash. -->
+  <style>
+    html, body { margin: 0; padding: 0; background: #0F1A3C; }
+    #__splash {
+      position: fixed; inset: 0;
+      background: #0F1A3C;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2147483647;
+      transition: opacity .35s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #__splash.__fade { opacity: 0; pointer-events: none; }
+    #__splash .__logo {
+      width: 112px; height: 112px; object-fit: contain;
+      filter: drop-shadow(0 0 24px rgba(0, 204, 255, 0.35));
+    }
+    #__splash .__title {
+      color: #00CCFF;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      margin-top: 18px;
+    }
+    #__splash .__spinner {
+      width: 26px; height: 26px;
+      border: 3px solid rgba(0, 204, 255, 0.18);
+      border-top-color: #00CCFF;
+      border-radius: 50%;
+      animation: __carify_spin .8s linear infinite;
+      margin-top: 28px;
+    }
+    @keyframes __carify_spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+<div id="__splash" role="status" aria-label="Loading Carify">
+  <img class="__logo" src="icons/Icon-192.png" alt="">
+  <div class="__title">CARIFY</div>
+  <div class="__spinner"></div>
+</div>
+<script>
+  (function() {
+    // Console-only diagnostic logging — kept for dev debugging, never shown
+    // to visitors. The on-screen overlay was retired in favour of the
+    // branded splash above.
+    function log(msg) { try { console.log('[boot] ' + msg); } catch (e) {} }
+    window.__bootLog = log;
+
+    window.addEventListener('error', function(e) {
+      var stack = e.error && e.error.stack;
+      log('window.error: ' + JSON.stringify({
+        msg: e.message, file: e.filename, line: e.lineno, col: e.colno,
+        errStr: e.error && String(e.error),
+      }) + (stack ? '\n' + stack : ''));
+    }, true);
+    window.addEventListener('unhandledrejection', function(e) {
+      var r = e.reason;
+      log('unhandledrejection: ' + (r && r.stack ? r.stack : String(r)));
+    }, true);
+
+    function hideSplash() {
+      var s = document.getElementById('__splash');
+      if (!s) return;
+      s.classList.add('__fade');
+      // Wait for the fade transition before removing so the swap is smooth.
+      setTimeout(function() { if (s.parentNode) s.parentNode.removeChild(s); }, 400);
+    }
+    // Belt-and-braces: if Flutter never signals ready (e.g. error before our
+    // hook attaches), don't strand the user staring at the splash forever.
+    setTimeout(function() {
+      var s = document.getElementById('__splash');
+      if (s) { log('splash watchdog firing — Flutter did not signal ready'); hideSplash(); }
+    }, 20000);
+
+    log('inline boot script ran; userAgent=' + navigator.userAgent.slice(0, 80));
+
+    // Intercept Flutter's loader so we can hide the splash exactly when the
+    // engine has finished initialising — earlier than a fixed timer.
+    Object.defineProperty(window, '_flutter', {
+      configurable: true,
+      get: function() { return this.__f; },
+      set: function(v) {
+        log('_flutter set');
+        this.__f = v;
+        if (v && !v.__patched) {
+          v.__patched = true;
+          Object.defineProperty(v, 'loader', {
+            configurable: true,
+            get: function() { return this.__l; },
+            set: function(loader) {
+              log('_flutter.loader set');
+              this.__l = loader;
+              var origLoad = loader.load && loader.load.bind(loader);
+              if (!origLoad) return;
+              loader.load = function(opts) {
+                log('loader.load called');
+                opts = Object.assign({}, opts || {}, {
+                  onEntrypointLoaded: function(initializer) {
+                    return initializer.initializeEngine()
+                      .then(function(app) { log('engine initialised'); return app.runApp(); })
+                      .then(function() { log('runApp resolved'); hideSplash(); })
+                      .catch(function(err) {
+                        log('runApp ERROR: ' + (err && err.stack || err));
+                        hideSplash();
+                      });
+                  }
+                });
+                return origLoad(opts);
+              };
+            }
+          });
+        }
+      }
+    });
+  })();
+</script>
+<!-- flutter_bootstrap.js handles loading main.dart.js for us. -->
+<script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
